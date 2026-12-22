@@ -1635,6 +1635,7 @@
       line-height: 1.62;
       display: -webkit-box;
       -webkit-line-clamp: 3;
+      line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -3452,14 +3453,14 @@
       background:
         linear-gradient(120deg, #FFFFFF 0%, #E5CEF8 25%, #FAF7FE 50%, #D4B4F4 76%, #FFFFFF 100%);
       background-size: 380% 380%;
-      animation: gradientFlow 4.2s ease-in-out infinite;
+      animation: gradientFlow 10s ease-in-out infinite;
     }
 
     html[data-theme="dark"] .hero {
       background:
         linear-gradient(120deg, #0E0719 0%, #3E1A6D 26%, #140924 52%, #4E2184 78%, #10081B 100%);
       background-size: 380% 380%;
-      animation: gradientFlow 4.2s ease-in-out infinite;
+      animation: gradientFlow 10s ease-in-out infinite;
     }
 
     .why-section {
@@ -3473,6 +3474,30 @@
       background-size: 340% 340%;
       animation: gradientFlow 4.5s ease-in-out infinite;
       color: #FFFFFF;
+    }
+
+    .preview-section {
+      background: linear-gradient(140deg, #FAF9FC 0%, #E1CBF6 42%, #FAF9FC 72%, #D7B9F4 100%);
+      background-size: 340% 340%;
+      animation: gradientFlow 5.5s ease-in-out infinite;
+    }
+
+    html[data-theme="dark"] .preview-section {
+      background: linear-gradient(140deg, #0E0719 0%, #321856 42%, #130B1F 72%, #3B1C63 100%);
+      background-size: 340% 340%;
+      animation: gradientFlow 5.5s ease-in-out infinite;
+    }
+
+    .contact-card {
+      background: linear-gradient(125deg, #FFFFFF 0%, #E4CCF8 38%, #FFFFFF 66%, #D7BAF4 100%);
+      background-size: 340% 340%;
+      animation: gradientFlow 4s ease-in-out infinite;
+    }
+
+    html[data-theme="dark"] .contact-card {
+      background: linear-gradient(125deg, #170C26 0%, #44226E 38%, #190F27 66%, #4A2478 100%);
+      background-size: 340% 340%;
+      animation: gradientFlow 4s ease-in-out infinite;
     }
 
     html[data-theme="dark"] .why-section .eyebrow {
@@ -6748,11 +6773,13 @@
           ]
         },
         "note-pages": {
-          title: "Note-Taking Pages",
+          title: "QR Code",
           icon: "notes",
           items: [
-            "Dedicated lined pages",
-            "Student note & date spaces"
+            "Clinical examination videos for practical cases",
+            "Educational animation videos",
+            "Surgical operation videos",
+            "Sounds in some diseases"
           ]
         },
         "pdf-convenience": {
@@ -6772,6 +6799,26 @@
             "Sharp medical imagery",
             "Detailed illustration clarity",
             "Consistent educational page design"
+          ]
+        },
+        "doctor-notes-transcription": {
+          title: "Doctor Video Transcription & Additional Insights",
+          icon: "video",
+          items: [
+            "Transcribed lectures from renowned doctors",
+            "Their personal notes and key observations",
+            "Important insights not written in the book",
+            "Watch-friendly lecture summaries"
+          ]
+        },
+        "mnemonics-motivation": {
+          title: "Mnemonics & Page-End Motivation",
+          icon: "brain",
+          items: [
+            "Arabic & English motivational sentences at the end of each blank note page",
+            "Mnemonics aids to simplify memorization",
+            "Memory hooks for high-yield topics",
+            "Quick recall reminders throughout"
           ]
         }
       },
@@ -7409,7 +7456,9 @@
       share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
       trash: '<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>',
       stethoscope: '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
-      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      video: '<path d="M16 13V6h4v14h-4Z"/><path d="M22 8v8"/><path d="M16 13H2v5h14v-5Z"/>',
+      brain: '<path d="M12 2a4 4 0 0 1 4 4c2 0 4 1 4 3 2 0 4 1 4 3a4 4 0 0 1-4 3c0 2-2 3-4 3H12a4 4 0 0 1-4-4c-2 0-4-1-4-3-2 0-4-1-4-3 0-2 2-3 4-3a4 4 0 0 1 4-4Z"/>'
     };
 
     const svgIcon = (name, size = 20) =>
@@ -7545,9 +7594,11 @@
           "abc-classification": { title: "تصنيف الأولويات ABC", items: ["A: مواضيع أولوية عالية", "B: مواضيع أولوية متوسطة", "C: مواضيع أولوية أقل"] },
           "study-checklists": { title: "قوائم متابعة المذاكرة", items: ["متابعة القراءة Reading", "متابعة المراجعة Revision", "متابعة مواضيع الامتحان Exam Topics"] },
           "lesson-mcqs": { title: "أسئلة بعد الدروس", items: ["أسئلة MCQ مهمة بعد الدروس", "مفاتيح إجابات مرفقة", "تدريب على شكل الامتحان"] },
-          "note-pages": { title: "صفحات للملاحظات", items: ["صفحات مسطّرة مخصصة", "مساحة لملاحظات الطالب والتاريخ"] },
+          "note-pages": { title: "رمز الاستجابة السريعة QR Code", items: ["فديوهات فحص سريري لحالات العملي", "فيديوهات انيميشن تعليمية", "فيديوهات العمليات الجراحية", "الأصوات في بعض الأمراض"] },
           "pdf-convenience": { title: "سهولة المذاكرة على الـ PDF", items: ["نص قابل للبحث والنسخ", "دعم OCR للصفحات المصورة", "نسخ جودة متعددة (عند توفرها)"] },
-          "visual-quality": { title: "جودة بصرية عالية", items: ["عرض بجودة 2K Quality", "وضوح عالي للصور الطبية", "دقة الرسومات التوضيحية", "تصميم صفحات تعليمي متناسق"] }
+          "visual-quality": { title: "جودة بصرية عالية", items: ["عرض بجودة 2K Quality", "وضوح عالي للصور الطبية", "دقة الرسومات التوضيحية", "تصميم صفحات تعليمي متناسق"] },
+          "doctor-notes-transcription": { title: "تفريغ فيديوهات دكاتره مشهوره وملاحظاتهم", items: ["مصادرة محاضرات دكاتره مشهوره", "ملاحظاتهم الشخصية وأهم مشاهداتهم", "رؤى مهمة مش مكتوبه في الكتاب", "ملخصات محاضرات سهلة التشغيل"] },
+          "mnemonics-motivation": { title: "نيومنكس ومحفزات نهاية الصفحة", items: ["جمل تحفيزية عربي-إنجليزي في نهاية كل نوتة فاضية", "مساعدي نيومنكس لتسهيل الحفظ", "شرواكات حفظ للمواضيع المهمة", "تذكيرات استرجاع سريعة"] }
         },
         previewsEyebrow: "من جوه MedMax",
         previewsTitle: "استكشف المعاينات",
@@ -9060,7 +9111,10 @@
         const suffix = match[2] || "";
         if (!Number.isFinite(targetNum) || targetNum <= 0) return;
 
+        // Reset to 0 immediately so the count-up starts from zero with no flash
         const hasComma = match[1].includes(",");
+        el.textContent = hasComma ? "0" : String(0) + suffix;
+
         const duration = Math.min(1300, Math.max(650, targetNum > 100 ? 1150 : 750));
         const start = performance.now();
 
