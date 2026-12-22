@@ -8854,6 +8854,7 @@
           document.body.classList.remove("is-loading");
           document.body.classList.add("hero-ready");
           animateStatsCountUp();
+          window.scrollTo(0, 0);
           setTimeout(() => loader.setAttribute("aria-hidden", "true"), 650);
         }, wait);
       };
@@ -9642,6 +9643,11 @@
       initPageLoader();
       // Open book modal automatically if URL contains #book=<id>
       setTimeout(checkDeepLink, 80);
+
+      // Final safety: always scroll to top once all resources are loaded
+      window.addEventListener("load", () => {
+        window.scrollTo(0, 0);
+      }, { once: true });
     });
   </script>
 </body>
