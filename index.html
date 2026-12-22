@@ -9588,6 +9588,7 @@
 
     /* Boot application */
     document.addEventListener("DOMContentLoaded", () => {
+      window.scrollTo(0, 0);
       document.documentElement.setAttribute("data-theme", state.theme);
       initBrand();
       updateThemeButtons();
