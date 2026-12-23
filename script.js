@@ -3132,12 +3132,14 @@
       try { localStorage.setItem("medmax-lang", state.lang); } catch { }
       initBrand();
       updateThemeButtons();
-      initCatalogFilters();
-      renderCatalog();
-      initPreviewGallery();
-      initBeforeAfter();
-      initUpcoming();
-      initFaq();
+      if (document.getElementById("productGrid")) {
+        initCatalogFilters();
+        renderCatalog();
+        initPreviewGallery();
+        initBeforeAfter();
+        initUpcoming();
+        initFaq();
+      }
       syncShortlistUI();
       const btt = document.getElementById("backToTop");
       if (btt) {

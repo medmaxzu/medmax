@@ -4648,10 +4648,12 @@
       document.documentElement.setAttribute("data-theme", state.theme);
       initBrand();
       updateThemeButtons();
-      initCatalogFilters();
-      renderCatalog();
-      initPreviewGallery();
-      initBeforeAfter();
+      if (document.getElementById("productGrid")) {
+        initCatalogFilters();
+        renderCatalog();
+        initPreviewGallery();
+        initBeforeAfter();
+      }
 
       // Defer non-critical below-fold initialization to idle time
       if ("requestIdleCallback" in window) {
@@ -4668,9 +4670,6 @@
         syncShortlistUI();
       }
 
-      initInteractions();
-      initBackToTop();
-
       // Bind shortlist FAB & modal controls
       document.getElementById("shortlistFab").addEventListener("click", openShortlistModal);
       document.getElementById("shortlistClose").addEventListener("click", closeShortlistModal);
@@ -4678,26 +4677,8 @@
         if (e.target.id === "shortlistModal") closeShortlistModal();
       });
 
-      // Bind deep link hash listener
-      window.addEventListener("hashchange", checkDeepLink);
-
-      // Bind theme toggle buttons (header + mobile drawer)
-      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyTheme(state.theme === "dark" ? "light" : "dark");
-        });
-      });
-
-      // Bind all language toggle buttons (header + mobile drawer)
-      document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyLanguage(state.lang === "ar" ? "en" : "ar");
-        });
-      });
-
-      initPageLoader();
-      // Open book modal automatically if URL contains #book=<id>
-      setTimeout(checkDeepLink, 80);
+      initInteractions();
+      initBackToTop();
 
       // Final safety: always scroll to top once all resources are loaded
       window.addEventListener("load", () => {
@@ -4741,27 +4722,96 @@
   </script>
 
   <script>document.addEventListener('DOMContentLoaded', function () { var l = document.querySelector('.page-loader'); if (l) l.classList.add('loaded'); document.body.classList.remove('is-loading'); });</script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var btn = document.querySelector('[data-theme-toggle]');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var html = document.documentElement;
-        var cur = html.getAttribute('data-theme') || 'dark';
-        html.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
-      });
-    });
-  </script>
-  <div id="pdfModal"
-    style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center;">
-    <div style="width:90%;height:90%;background:#fff;border-radius:12px;overflow:hidden;position:relative;">
-      <button onclick="closePdf()" style="position:absolute;top:8px;right:8px;z-index:2;">Close</button>
-      <iframe id="pdfFrame" src="" style="width:100%;height:100%;border:0;"></iframe>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <div id="pdfModal" style="display:none;position:fixed;inset:0;background:rgba(15,10,25,.92);z-index:9999;flex-direction:column;">
+    <div style="flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 10px;background:#241533;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35);flex-wrap:wrap;">
+      <button id="pdfPrev" style="width:40px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;">‹</button>
+      <button id="pdfNext" style="width:40px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;">›</button>
+      <span id="pdfPageInfo" style="font-size:0.85rem;font-weight:600;min-width:52px;text-align:center;">1 / 1</span>
+      <button id="pdfZoomOut" style="width:38px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;">−</button>
+      <button id="pdfZoomIn" style="width:38px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;">+</button>
+      <a id="pdfDownload" href="#" target="_blank" rel="noopener" style="margin-left:auto;color:#fff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.12);">Download</a>
+      <button id="pdfClose" style="width:40px;height:38px;border-radius:8px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:22px;line-height:1;cursor:pointer;">×</button>
+    </div>
+    <div id="pdfScroll" style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:block;text-align:center;padding:12px;">
+      <canvas id="pdfCanvas" style="display:inline-block;background:#fff;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.4);"></canvas>
     </div>
   </div>
   <script>
-    function openPdf(url) { var m = document.getElementById('pdfModal'); document.getElementById('pdfFrame').src = url; m.style.display = 'flex'; }
-    function closePdf() { var m = document.getElementById('pdfModal'); document.getElementById('pdfFrame').src = ''; m.style.display = 'none'; }
+    (function () {
+      var modal = document.getElementById('pdfModal');
+      var scrollEl = document.getElementById('pdfScroll');
+      var canvas = document.getElementById('pdfCanvas');
+      var pageInfo = document.getElementById('pdfPageInfo');
+      var download = document.getElementById('pdfDownload');
+      var pdfDoc = null, pageNum = 1, zoom = 1, fitScale = 1, rendering = false, pending = [];
+      var dpr = window.devicePixelRatio || 1;
+
+      function renderPage(num) {
+        if (!pdfDoc || rendering) return;
+        rendering = true;
+        pdfDoc.getPage(num).then(function (page) {
+          var base = page.getViewport({ scale: 1 });
+          var avail = Math.max(200, scrollEl.clientWidth - 24);
+          fitScale = avail / base.width;
+          var viewport = page.getViewport({ scale: fitScale * zoom });
+          canvas.width = Math.floor(viewport.width * dpr);
+          canvas.height = Math.floor(viewport.height * dpr);
+          canvas.style.width = viewport.width + 'px';
+          canvas.style.height = viewport.height + 'px';
+          var ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var task = page.render({ canvasContext: ctx, viewport: viewport });
+          pending.push(task);
+          pending[pending.length - 1].promise.then(function () { rendering = false; }).catch(function () { rendering = false; });
+          pageInfo.textContent = num + ' / ' + pdfDoc.numPages;
+        }).catch(function (e) {
+          rendering = false;
+          pageInfo.textContent = 'Render error';
+        });
+      }
+
+      function openPdf(url) {
+        if (!url) return;
+        if (!window.pdfjsLib) { window.open(url, '_blank', 'noopener'); return; }
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        download.href = url;
+        pdfDoc = null; pageNum = 1; zoom = 1; rendering = false;
+        pending.forEach(function (t) { try { t.cancel(); } catch (e) { } });
+        pending = [];
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        pageInfo.textContent = 'Loading…';
+        pdfjsLib.getDocument(url).promise.then(function (doc) {
+          pdfDoc = doc;
+          pageInfo.textContent = '1 / ' + doc.numPages;
+          renderPage(1);
+        }).catch(function () {
+          closePdf();
+          window.open(url, '_blank', 'noopener');
+        });
+      }
+
+      function closePdf() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+        pdfDoc = null;
+        rendering = false;
+        pending.forEach(function (t) { try { t.cancel(); } catch (e) { } });
+        pending = [];
+        canvas.width = 0; canvas.height = 0;
+      }
+
+      window.openPdf = openPdf;
+      window.closePdf = closePdf;
+      document.getElementById('pdfClose').addEventListener('click', closePdf);
+      document.getElementById('pdfPrev').addEventListener('click', function () { if (pageNum > 1) { pageNum--; renderPage(pageNum); } });
+      document.getElementById('pdfNext').addEventListener('click', function () { if (pdfDoc && pageNum < pdfDoc.numPages) { pageNum++; renderPage(pageNum); } });
+      document.getElementById('pdfZoomIn').addEventListener('click', function () { zoom = Math.min(zoom * 1.2, 4); renderPage(pageNum); });
+      document.getElementById('pdfZoomOut').addEventListener('click', function () { zoom = Math.max(zoom / 1.2, 0.4); renderPage(pageNum); });
+      modal.addEventListener('click', function (e) { if (e.target.id === 'pdfModal') closePdf(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePdf(); });
+    })();
   </script>
   <script src="script.js" defer></script>
 </body>
