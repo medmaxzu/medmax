@@ -1,0 +1,822 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description"
+    content="MedMax – بنعظّم المعرفة الطبية بالصور الطبية والرسوم التوضيحية التفصيلية والمرئيات. استكشف مجموعة متنامية من الموارد التعليمية الطبية.">
+  <meta name="theme-color" content="#663399">
+  <title>MedMax — بنعظّم المعرفة الطبية</title>
+  <link rel="canonical" href="https://medmax.example.com/">
+  <link rel="alternate" hreflang="ar" href="https://medmax.example.com/">
+  <link rel="alternate" hreflang="en" href="https://medmax.example.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://medmax.example.com/">
+
+  <!-- Favicons & touch icons -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://medmax.example.com/">
+  <meta property="og:title" content="MedMax — بنعظّم المعرفة الطبية">
+  <meta property="og:description"
+    content="MedMax – بنعظّم المعرفة الطبية بالصور الطبية والرسوم التوضيحية التفصيلية والمرئيات.">
+  <meta property="og:image" content="assets/logo/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/logo/og-preview.jpg">
+
+  <!-- Refined editorial typography + iPhone-style Arabic font fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .page-loader {
+        display: none !important;
+      }
+
+      body.is-loading {
+        overflow: auto !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "MedMax Medical Educational Catalog",
+    "description": "MedMax – Maximizing Medical Knowledge with Medical Images, Detailed Illustrations and Visuals. Explore a growing catalog of medical educational resources.",
+    "url": "https://medmax.example.com/",
+    "inLanguage": ["ar-EG", "en"],
+    "isPartOf": {
+      "@type": "Collection",
+      "name": "MedMax Catalog",
+      "description": "A growing collection of medical educational resources across Cardiology, Chest Medicine, Gastroenterology, Pediatrics, Radiodiagnosis, and Preventive Medicine."
+    },
+    "audience": {
+      "@type": "MedicalAudience",
+      "medicalSpecialty": "Medical Education"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MedMax",
+      "url": "https://medmax.example.com/"
+    },
+    "potentialAction": {
+      "@type": "LearnAction",
+      "target": "https://medmax.example.com/#collection"
+    }
+  }
+  </script>
+
+</head>
+
+<body class="is-loading">
+  <!-- ==================== LOADING SCREEN ==================== -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading MedMax">
+    <div class="loader-inner">
+      <div class="loader-emblem" aria-hidden="true">
+        <span class="loader-ring loader-ring--pulse"></span>
+        <span class="loader-ring loader-ring--spin"></span>
+        <div class="loader-mark" id="loaderMark">M</div>
+      </div>
+      <div class="loader-brand">MedMax</div>
+      <div class="loader-tagline" data-i18n="loaderTagline">بنعظّم المعرفة الطبية</div>
+      <div class="loader-progress" aria-hidden="true">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-meta">
+        <span id="loaderStatus">بنجهّز الكتالوج البصري…</span>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#main" class="skip-link" data-i18n="skipLink">عدّي للمحتوى الرئيسي</a>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" data-brand-logo aria-label="MedMax الرئيسية">
+        <img class="logo-mark" src="assets/logo/logo-web2.png" alt="MedMax" aria-hidden="true" width="32" height="32"
+          decoding="async">
+        <span class="logo-wordmark">
+          <strong>MedMax</strong>
+          <span data-i18n="brandTagline">للنشر الطبي</span>
+        </span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links" id="desktopNav">
+          <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="./answers.html" data-i18n="navAnswers">اجابات</a></li>
+          <li><a href="#about" data-i18n="navAbout">عن MedMax</a></li>
+          <li><a href="#collection" data-i18n="navCollection">مجموعتنا</a></li>
+          <li><a href="#features" data-i18n="navFeatures">المميزات</a></li>
+          <li><a href="#previews" data-i18n="navPreviews">المعاينات</a></li>
+          <li><a href="#contact" data-i18n="navContact">تواصل معانا</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="تبديل للوضع الفاتح"
+          title="تبديل للوضع الفاتح">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span data-theme-label>الوضع الفاتح</span>
+        </button>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="تغيير اللغة إلى الإنجليزية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path
+              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+          </svg>
+          <span data-lang-label>EN</span>
+        </button>
+        <a href="#" class="btn btn-primary btn-sm" data-telegram-link target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+          <span data-i18n="navCta">تواصل معانا</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="افتح القائمة" aria-expanded="false"
+          aria-controls="mobileDrawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
+      <div class="drawer-head">
+        <span class="brand-logo" data-brand-logo>
+          <img class="logo-mark" src="assets/logo/logo-web2.png" alt="MedMax" aria-hidden="true" width="32" height="32"
+            decoding="async">
+          <span class="logo-wordmark">
+            <strong>MedMax</strong>
+            <span data-i18n="brandTagline">للكتب الطبية</span>
+          </span>
+        </span>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="اقفل القائمة">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+        <li><a href="./answers.html" data-i18n="navAnswers">اجابات</a></li>
+        <li><a href="#about" data-i18n="navAbout">عن ميدماكس</a></li>
+        <li><a href="#collection" data-i18n="navCollection">مجموعتنا</a></li>
+        <li><a href="#features" data-i18n="navFeatures">المميزات</a></li>
+        <li><a href="#previews" data-i18n="navPreviews">المعاينات</a></li>
+        <li><a href="#contact" data-i18n="navContact">تواصل معانا</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="تبديل للوضع الفاتح">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span data-theme-label>الوضع الفاتح</span>
+        </button>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="تغيير اللغة إلى الإنجليزية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path
+              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+          </svg>
+          <span data-lang-label>English (EN)</span>
+        </button>
+        <a href="#" class="btn btn-primary" data-telegram-link target="_blank" rel="noopener noreferrer"
+          data-i18n="contactTelegram">تواصل على Telegram</a>
+        <a href="#" class="btn btn-secondary" data-feedback-link target="_blank" rel="noopener noreferrer"
+          data-i18n="sendFeedback">ابعت رأيك</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home">
+      <div class="hero-orb hero-orb--a" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--b" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow hero-anim hero-eyebrow-pill"><span class="eyebrow-dot"></span><span
+              data-i18n="heroEyebrow">براند تعليم طبي بيكبر معاك</span></span>
+          <h1 class="hero-anim"><span>MedMax</span></h1>
+          <p class="hero-subtitle hero-anim" id="heroSubtitle"></p>
+          <p class="hero-desc hero-anim" data-i18n="heroDesc">
+            استكشف مجموعة متنامية من الموارد التعليمية الطبية المصممة عشان تجمع بين المحتوى الأكاديمي المنظم، والرسوم
+            الطبية التوضيحية الدقيقة، والصور الإكلينيكية، والمواد العملية، والمصادر المركّزة على الامتحانات.
+          </p>
+          <div class="hero-actions hero-anim">
+            <a href="#collection" class="btn btn-primary">
+              <span data-i18n="heroBtnExplore">استكشف المجموعة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#" class="btn btn-secondary" data-telegram-link target="_blank" rel="noopener noreferrer"
+              data-i18n="heroBtnContact">
+              تواصل مع MedMax
+            </a>
+          </div>
+          <div class="hero-stats hero-anim" id="heroStats" aria-label="إحصائيات المجموعة"></div>
+        </div>
+
+        <div class="hero-stage hero-anim" aria-label="أغلفة كتب MedMax المميزة">
+          <div class="hero-aura" aria-hidden="true"></div>
+          <div class="hero-fan" id="heroFan"></div>
+          <div class="hero-floating-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+              <path d="m2 17 10 5 10-5" />
+              <path d="m2 12 10 5 10-5" />
+            </svg>
+            <span id="heroShowcaseTag" data-i18n="heroTag">دوس على أي غلاف عشان تشوف تفاصيله</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT MEDMAX ==================== -->
+    <section class="about-section" id="about">
+      <div class="container about-layout">
+        <div class="reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="aboutEyebrow">عن MedMax</span></span>
+          <div class="section-head left" style="margin-bottom:0;">
+            <h2 data-i18n="aboutTitle">أكتر من مجرد مذكرات طبية. تجربة تعليم بصري متكاملة.</h2>
+          </div>
+          <p class="about-lead" data-i18n="aboutLead1">
+            MedMax هو براند نشر تعليمي طبي بيتطور باستمرار على فكرة بسيطة: المعلومة الطبية المعقّدة بتبقى أسهل بكتير في
+            الفهم والمراجعة لما التنظيم الأكاديمي الواضح يتجمع مع التصميم البصري المدروس.
+          </p>
+          <p class="about-lead" data-i18n="aboutLead2">
+            عبر تخصصات وصيغ مذاكرة مختلفة — من الكتب النظرية المنظمة، لحد الموارد العملية، وبنوك الأسئلة، وملخصات
+            المراجعة السريعة — كل إصدار بيحافظ على هوية ألوانه الأصلية مع الالتزام بمعيار MedMax في الوضوح والدقة
+            والجودة البصرية.
+          </p>
+          <div class="about-formats">
+            <h3 data-i18n="aboutFormatsTitle">مصمّم عشان يكبر عبر كل الصيغ</h3>
+            <div class="format-chips" id="aboutFormatChips"></div>
+          </div>
+        </div>
+
+        <div class="pillar-grid reveal">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+            </div>
+            <h3 data-i18n="pillar1Title">معرفة طبية منظمة</h3>
+            <p data-i18n="pillar1Text">عناوين رئيسية وفرعية واضحة وترتيب دروس منطقي مصمّم عشان تقرأ وتستوعب براحتك.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <circle cx="9" cy="9" r="2" />
+                <path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21" />
+              </svg>
+            </div>
+            <h3 data-i18n="pillar2Title">صور طبية وفوتوغرافية</h3>
+            <p data-i18n="pillar2Text">صور إكلينيكية حقيقية، وحالات Pathology، وأشعة Radiology، وشرائح ميكروسكوب محطوطة
+              جنب الكلام مباشرة.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </div>
+            <h3 data-i18n="pillar3Title">رسوم طبية توضيحية مفصلة</h3>
+            <p data-i18n="pillar3Text">رسوم تشريحية ومخططات أعضاء وشرح بصري للـ Pathophysiology يخلي الميكانيزمات تثبت
+              في دماغك.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 3h18v18H3z" />
+                <path d="M3 9h18M3 15h18M9 3v18" />
+              </svg>
+            </div>
+            <h3 data-i18n="pillar4Title">جداول ومقارنات واضحة</h3>
+            <p data-i18n="pillar4Text">جداول Differential Diagnosis وتصنيفات ومقارنات سريعة تخلي المراجعة أسرع وأوضح.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <h3 data-i18n="pillar5Title">موارد مركّزة على الامتحانات</h3>
+            <p data-i18n="pillar5Text">إصدارات مختارة بتضم علامات الامتحان، وتصنيف الأولويات ABC، وقوائم المذاكرة،
+              وأسئلة MCQ بمفاتيح إجابات.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+              </svg>
+            </div>
+            <h3 data-i18n="pillar6Title">صيغ مذاكرة مرنة</h3>
+            <p data-i18n="pillar6Text">منصة جاهزة تتوسع بسلاسة بين الكتب النظرية والعملية وبنوك الأسئلة وملخصات الصفحة
+              الواحدة والمرافق الرقمية.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OUR COLLECTION (DYNAMIC CATALOG) ==================== -->
+    <section class="catalog-section" id="collection">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="catalogEyebrow">مجموعتنا</span></span>
+          <h2 data-i18n="catalogTitle">استكشف كتالوج MedMax</h2>
+          <p data-i18n="catalogDesc">تصفّح مكتبتنا المتنامية حسب التخصص أو نوع المنتج أو البحث. دوس على أي إصدار عشان
+            تشوف مميزاته المؤكدة ونماذج الصفحات الحقيقية وطريقة الاستفسار.</p>
+        </div>
+
+        <div class="catalog-toolbar reveal" role="region" aria-label="البحث وتصفية الكتالوج">
+          <div class="toolbar-top">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="search" id="catalogSearch" enterkeyhint="search" autocomplete="off"
+                placeholder="ابحث باسم الكتاب أو التخصص أو الموضوع..." aria-label="ابحث في الكتالوج">
+            </div>
+            <select id="specialtyFilter" class="filter-select" aria-label="تصفية حسب التخصص الطبي">
+              <option value="all">كل التخصصات</option>
+            </select>
+            <select id="sortFilter" class="filter-select" aria-label="ترتيب الكتالوج">
+              <option value="featured" data-i18n="sortFeatured">الترتيب: المميز</option>
+              <option value="title-asc" data-i18n="sortAsc">الترتيب: أ – ي</option>
+              <option value="title-desc" data-i18n="sortDesc">الترتيب: ي – أ</option>
+              <option value="newest" data-i18n="sortNewest">الترتيب: الأحدث إضافة</option>
+            </select>
+          </div>
+          <div class="toolbar-bottom">
+            <div class="category-pills" id="categoryPills" role="tablist" aria-label="تصفية حسب نوع المنتج"></div>
+            <div class="catalog-meta">
+              <span id="catalogCount">جاري تحميل الكتالوج…</span>
+              <button type="button" class="reset-link" id="resetFilters" data-i18n="resetFilters" hidden>مسح
+                الفلاتر</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+        <div class="load-more-wrap" id="loadMoreWrap" hidden>
+          <button type="button" class="btn btn-secondary" id="loadMoreBtn" data-i18n="loadMore">اعرض المزيد</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATIONAL FEATURES SYSTEM ==================== -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="featuresEyebrow">نظام
+              المميزات</span></span>
+          <h2 data-i18n="featuresTitle">مميزات تعليمية مرنة لكل كتاب</h2>
+          <p data-i18n="featuresDesc">MedMax بتعتمد على مكتبة مميزات أكاديمية وبصرية وعملية ومركّزة على الامتحانات. كل
+            كتاب بيظهر فيه فقط المميزات المؤكدة الخاصة بالإصدار ده.</p>
+          <div class="features-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4M12 8h.01" />
+            </svg>
+            <span data-i18n="featuresNote">توفّر المميزات بيختلف من منتج للتاني — افتح تفاصيل كل كتاب عشان تشوف المؤكد
+              فيه.</span>
+          </div>
+        </div>
+        <div class="features-grid reveal" id="featuresGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERNAL PAGE PREVIEW GALLERY ==================== -->
+    <section class="preview-section" id="previews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="previewsEyebrow">من جوه
+              MedMax</span></span>
+          <h2 data-i18n="previewsTitle">استكشف المعاينات</h2>
+          <p data-i18n="previewsDesc">صفحات حقيقية مختارة من إصدارات MedMax عشان تشوف بنفسك جودة التصميم والخطوط والرسوم
+            الطبية والأشعة وجداول المقارنة والملخصات.</p>
+          <div class="preview-policy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span data-i18n="previewsPolicy">نماذج ترويجية فقط — الكتب الكاملة مش متاحة للقراءة أو التحميل
+              أونلاين</span>
+          </div>
+        </div>
+
+        <div class="preview-tabs reveal" id="previewTabs" role="tablist" aria-label="تصفية نماذج المعاينة"></div>
+        <div class="preview-grid reveal" id="previewGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== BEFORE & AFTER INTERACTIVE SLIDER ==================== -->
+    <section class="ba-section" id="before-after">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="baEyebrow">الفرق بعينك</span></span>
+          <h2 data-i18n="baTitle">قبل وبعد — شوف تحوّل الصفحات</h2>
+          <p data-i18n="baDesc">اسحب السلايدر يمين وشمال عشان تقارن بين المذكرات التقليدية وصفحة MedMax الحقيقية من كتاب
+            Pediatric Book — Part 2.</p>
+        </div>
+
+        <div class="ba-shell reveal">
+          <div class="ba-pills" id="baPills" role="tablist" aria-label="اختر رقم الصفحة للمقارنة"></div>
+
+          <div class="ba-stage-wrap">
+            <div class="ba-stage" id="baStage">
+              <img class="ba-img ba-img-after" id="baAfterImg" src="assets/compare/new-3.jpg"
+                alt="After: MedMax redesigned page" loading="eager" width="560" height="793" decoding="async">
+              <div class="ba-layer-before" id="baBeforeLayer">
+                <img class="ba-img ba-img-before" id="baBeforeImg" src="assets/compare/old-3.jpg"
+                  alt="Before: Traditional text page" loading="eager" width="560" height="793" decoding="async">
+              </div>
+              <span class="ba-tag ba-tag--before" id="baTagBefore" data-i18n="baBefore">قبل · التقليدي</span>
+              <span class="ba-tag ba-tag--after" id="baTagAfter" data-i18n="baAfter">بعد · MedMax</span>
+              <input type="range" min="0" max="100" value="100" class="ba-range" id="baRange"
+                aria-label="مقارنة قبل وبعد">
+              <div class="ba-divider" aria-hidden="true">
+                <div class="ba-handle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m8 9-4 3 4 3M16 9l4 3-4 3" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ba-autoplay-bar" role="region" aria-label="التحكم في العرض التلقائي">
+            <button type="button" class="ba-play-btn" id="baPlayBtn" aria-pressed="true">
+              <svg id="baPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+              <span id="baPlayLabel">إيقاف تلقائي</span>
+            </button>
+            <div class="ba-status" aria-live="polite">
+              <span class="ba-live-dot active" id="baLiveDot" aria-hidden="true"></span>
+              <span id="baStatusText">عرض الصفحة التقليدية…</span>
+            </div>
+            <div class="ba-speed-group" role="group" aria-label="سرعة التحويل">
+              <span class="ba-speed-label" data-i18n="baSpeedLabel">السرعة</span>
+              <button type="button" class="ba-speed-btn" data-ba-speed="0.5" aria-pressed="false">0.5x</button>
+              <button type="button" class="ba-speed-btn active" data-ba-speed="1" aria-pressed="true">1x</button>
+              <button type="button" class="ba-speed-btn" data-ba-speed="2" aria-pressed="false">2x</button>
+            </div>
+          </div>
+
+          <p class="ba-hint" data-i18n="baHint">اسحب السهم أو اضغط في أي مكان على الصفحة للتحكم اليدوي</p>
+
+          <div class="ba-meta">
+            <div class="ba-info">
+              <strong id="baPageTitle">Pediatric Book — Part 2 · ص 3</strong>
+              <span id="baPageDesc"></span>
+            </div>
+            <div class="ba-controls">
+              <button type="button" class="ba-nav-btn" id="baPrevBtn" aria-label="الصفحة السابقة">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" class="ba-nav-btn" id="baNextBtn" aria-label="الصفحة التالية">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-open-product="pediatrics-2"
+                data-i18n="baOpenBook">افتح الكتاب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DIGITAL STUDY ECOSYSTEM ==================== -->
+    <section class="ecosystem-section" id="ecosystem">
+      <div class="container ecosystem-grid">
+        <button type="button" class="ecosystem-hero-card reveal" data-lightbox-id="eco-overview"
+          aria-label="عرض نظرة عامة على منظومة MedMax الرقمية">
+          <img src="assets/previews/eco-overview.jpg" alt="MedMax now supports Gemini, Anki, and Raindrop.io"
+            loading="lazy" width="400" height="300" decoding="async">
+        </button>
+
+        <div class="reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="ecoEyebrow">دعم رقمي
+              متكامل</span></span>
+          <div class="section-head left" style="margin-bottom:0;">
+            <h2 data-i18n="ecoTitle">أبعد من مجرد صفحات</h2>
+            <p data-i18n="ecoDesc">في الإصدارات المدعومة، MedMax بتكمّل الكتاب بمصادر مذاكرة رقمية منظمة على أحدث منصات
+              التعليم.</p>
+          </div>
+          <div class="ecosystem-items" id="ecosystemItems"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPTIONAL DATA-DRIVEN COMPARISON ==================== -->
+    <section class="comparison-section" id="comparison" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="compareEyebrow">مقارنة
+              الإصدارات</span></span>
+          <h2 id="comparisonHeading">مقارنة الإصدارات</h2>
+          <p id="comparisonSubtitle"></p>
+        </div>
+        <div id="comparisonContainer" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- ==================== WHY CHOOSE MEDMAX ==================== -->
+    <section class="why-section" id="why-medmax">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="whyEyebrow">ليه تختار
+              MedMax؟</span></span>
+          <h2 data-i18n="whyTitle">معمولة عشان المذاكرة الطبية البصرية الجادة</h2>
+          <p data-i18n="whyDesc">هوية نشر تعليمية متنامية بتجمع بين التنظيم الأكاديمي والتصميم البصري المفصل عبر
+            التخصصات وصيغ المذاكرة المختلفة.</p>
+        </div>
+        <div class="why-grid reveal" id="whyGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== #6 UPCOMING RELEASES / ROADMAP ==================== -->
+    <section class="upcoming-section" id="upcoming">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="upcomingEyebrow">إصدارات
+              جاية</span></span>
+          <h2 data-i18n="upcomingTitle">لسه في الطريق — قريباً</h2>
+          <p data-i18n="upcomingDesc">MedMax براند بيتوسع باستمرار عبر تخصصات وصيغ تعليمية جديدة. شاركنا رأيك واقترح
+            الكتاب الجاي!</p>
+        </div>
+        <div class="upcoming-grid reveal" id="upcomingGrid"></div>
+        <div class="upcoming-cta reveal">
+          <a href="#" class="btn btn-primary" data-feedback-link target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span data-i18n="upcomingSuggestBtn">اقترح الكتاب الجاي</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & PURCHASE INQUIRIES ==================== -->
+    <section class="contact-section" id="contact" style="padding-bottom: 0px; padding-top: 0px;">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="contactEyebrow">تواصل
+              مباشر</span></span>
+          <h2 data-i18n="contactTitle">اكتشف مجموعة MedMax</h2>
+          <p data-i18n="contactDesc">استكشف مجموعتنا المتنامية من الموارد التعليمية الطبية. تواصل مع MedMax عشان تعرف
+            أكتر عن الإصدارات المتاحة وتفاصيل الشراء.</p>
+          <div class="contact-actions">
+            <a href="#" class="btn btn-primary" data-telegram-link target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+              <span data-i18n="contactTelegram">تواصل على Telegram</span>
+            </a>
+            <a href="#" class="btn btn-secondary" data-feedback-link target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span data-i18n="sendFeedback">ابعت رأيك</span>
+            </a>
+          </div>
+          <p class="contact-note" data-i18n="contactNote">كل استفسارات الشراء بتتم مباشرة من خلال قناتنا الرسمية على
+            Telegram.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION (سؤال وجواب) ==================== -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="faqEyebrow">الأسئلة
+              الشائعة</span></span>
+          <h2 data-i18n="faqTitle">سؤال وجواب</h2>
+          <p data-i18n="faqDesc">كل اللي محتاج تعرفه عن كتب MedMax، وطريقة الاستفسار، والمعاينات، والإضافات الرقمية.</p>
+        </div>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo" data-brand-logo aria-label="MedMax الرئيسية">
+            <img class="logo-mark" src="assets/logo/logo-web2.png" alt="MedMax" aria-hidden="true" width="32"
+              height="32" decoding="async">
+            <span class="logo-wordmark">
+              <strong>MedMax</strong>
+              <span data-i18n="brandTagline">للكتب الطبيه</span>
+            </span>
+          </a>
+          <p id="footerDesc"></p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footerNavTitle">التنقل</h3>
+          <ul>
+            <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+            <li><a href="./answers.html" data-i18n="navAnswers">اجابات</a></li>
+            <li><a href="#about" data-i18n="footerAbout">عن MedMax</a></li>
+            <li><a href="#collection" data-i18n="navCollection">مجموعتنا</a></li>
+            <li><a href="#features" data-i18n="footerFeatures">المميزات التعليمية</a></li>
+            <li><a href="#previews" data-i18n="footerPreviews">معرض المعاينات</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footerChannelsTitle">القنوات الرسمية</h3>
+          <ul>
+            <li><a href="#" data-telegram-link target="_blank" rel="noopener noreferrer"
+                data-i18n="footerTelegram">تواصل على Telegram ↗</a></li>
+            <li><a href="#" data-feedback-link target="_blank" rel="noopener noreferrer" data-i18n="footerFeedback">ابعت
+                رأيك ↗</a></li>
+            <li><a href="#collection" data-i18n="footerBrowse">تصفّح كل المنتجات</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerCopyright">© MedMax. جميع الحقوق محفوظة.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT DETAILS MODAL ==================== -->
+  <div class="modal-overlay" id="productModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close product details">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="modal-grid" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== #3 FLOATING SHORTLIST BAR & MODAL ==================== -->
+  <button type="button" class="shortlist-fab" id="shortlistFab" aria-label="افتح قائمة الكتب المحفوظة">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+    </svg>
+    <span id="shortlistFabLabel">الكتب المحفوظة</span>
+    <span class="shortlist-count" id="shortlistCount">0</span>
+  </button>
+
+  <div class="modal-overlay" id="shortlistModal" aria-hidden="true">
+    <div class="shortlist-dialog" role="dialog" aria-modal="true" aria-labelledby="shortlistTitle">
+      <div class="shortlist-head">
+        <h2 id="shortlistTitle" data-i18n="shortlistTitle">قائمة الكتب المختارة</h2>
+        <button type="button" class="drawer-close" id="shortlistClose" aria-label="إغلاق">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="shortlistBody"></div>
+    </div>
+  </div>
+
+  <!-- #9 Toast notification -->
+  <div class="medmax-toast" id="medmaxToast" role="status" aria-live="polite"></div>
+
+  <!-- Back to Top Circular Button with Scroll Progress Ring -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="ارجع لأول الصفحة" title="ارجع لأول الصفحة">
+    <svg class="btt-ring" viewBox="0 0 50 50" aria-hidden="true">
+      <circle class="btt-track" cx="25" cy="25" r="22"></circle>
+      <circle class="btt-progress" id="bttProgress" cx="25" cy="25" r="22"></circle>
+    </svg>
+    <svg class="btt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5m-6 6 6-6 6 6" />
+    </svg>
+  </button>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Sample page preview viewer"
+    aria-hidden="true">
+    <div class="lightbox-bar">
+      <div class="lightbox-meta">
+        <strong id="lbTitle">Preview</strong>
+        <span id="lbSource">MedMax</span>
+      </div>
+      <div class="lightbox-controls">
+        <span class="lightbox-counter" id="lbCounter">1 / 1</span>
+        <button type="button" class="lb-btn" id="lbClose" aria-label="Close preview viewer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="Previous preview">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+      <img id="lbImage" src="" alt="">
+      <button type="button" class="lb-btn lb-nav lb-next" id="lbNext" aria-label="Next preview">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-foot" id="lbCaption"></div>
+  </div>
+
+  <!-- =====================================================================
+       CENTRAL DATA & SCALABLE APPLICATION SCRIPT
+       To add a new book, specialty, category, preview, logo, or comparison:
+       edit ONLY MEDMAX_CONFIG below. No HTML or layout changes required!
+       ===================================================================== -->
+  <script src="script.js" defer></script>
+</body>
+
+</html>

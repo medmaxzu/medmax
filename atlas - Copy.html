@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="MedMax Atlas — عرض موقع أطلس الطبي المضمّن داخل إطار ضمن الموقع الرئيسي MedMax.">
+  <meta name="theme-color" content="#663399">
+  <title>MedMax Atlas — عرض موقع أطلس المضمّن</title>
+  <link rel="canonical" href="https://medmax.example.com/atlas.html">
+  <link rel="alternate" hreflang="ar" href="https://medmax.example.com/atlas.html">
+  <link rel="alternate" hreflang="en" href="https://medmax.example.com/atlas.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://medmax.example.com/atlas.html">
+
+  <!-- Favicons & touch icons -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://medmax.example.com/atlas.html">
+  <meta property="og:title" content="MedMax Atlas — عرض موقع أطلس المضمّن">
+  <meta property="og:description" content="عرض موقع أطلس الطبي المضمّن داخل إطار ضمن الموقع الرئيسي MedMax.">
+  <meta property="og:image" content="assets/logo/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/logo/og-preview.jpg">
+
+  <!-- Refined editorial typography + iPhone-style Arabic font fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .page-loader {
+        display: none !important;
+      }
+
+      body.is-loading {
+        overflow: auto !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- Atlas iframe + fullscreen styles -->
+  <style>
+    #atlasFrameWrap {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      background: #000;
+      border-radius: 0;
+      overflow: hidden;
+      margin: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+    }
+
+    #atlasIframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .site-header,
+    .site-footer {
+      position: relative;
+      z-index: 10;
+    }
+
+    body.atlas-layout {
+      display: block;
+      min-height: 100vh;
+    }
+
+    body.atlas-layout main.atlas-main {
+      width: 100%;
+      background: transparent;
+    }
+
+    .atlas-fs-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .atlas-fs-btn:hover {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    body.atlas-fs .site-header,
+    body.atlas-fs .site-footer,
+    body.atlas-fs .mobile-drawer,
+    body.atlas-fs .back-to-top,
+    body.atlas-fs .shortlist-fab {
+      display: none !important;
+    }
+
+    body.atlas-fs #atlasFrameWrap {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 2147483647 !important;
+      background: #000;
+      border-radius: 0;
+      margin: 0;
+    }
+
+    body.atlas-fs #atlasIframe {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  </style>
+
+</head>
+
+<body class="is-loading atlas-layout">
+  <!-- ==================== LOADING SCREEN ==================== -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading MedMax Atlas">
+    <div class="loader-inner">
+      <div class="loader-emblem" aria-hidden="true">
+        <span class="loader-ring loader-ring--pulse"></span>
+        <span class="loader-ring loader-ring--spin"></span>
+        <div class="loader-mark" id="loaderMark">M</div>
+      </div>
+      <div class="loader-brand">MedMax</div>
+      <div class="loader-tagline" data-i18n="loaderTagline">بنعظّم المعرفة الطبية</div>
+      <div class="loader-progress" aria-hidden="true">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-meta">
+        <span id="loaderStatus">جارٍ تحميل إطار أطلس…</span>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#main" class="skip-link" data-i18n="skipLink">عدّي للمحتوى الرئيسي</a>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" data-brand-logo aria-label="MedMax الرئيسية">
+        <img class="logo-mark" src="assets/logo/logo-web2.png" alt="MedMax" aria-hidden="true" width="32" height="32"
+          decoding="async">
+        <span class="logo-wordmark">
+          <strong>MedMax</strong>
+          <span data-i18n="brandTagline">للنشر الطبي</span>
+        </span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links" id="desktopNav">
+          <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="./answers.html" data-i18n="navAnswers">اجابات</a></li>
+          <li><a href="#about" data-i18n="navAbout">عن MedMax</a></li>
+          <li><a href="#collection" data-i18n="navCollection">مجموعتنا</a></li>
+          <li><a href="#features" data-i18n="navFeatures">المميزات</a></li>
+          <li><a href="#previews" data-i18n="navPreviews">المعاينات</a></li>
+          <li><a href="#contact" data-i18n="navContact">تواصل معانا</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="تبديل للوضع الفاتح"
+          title="تبديل للوضع الفاتح">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span data-theme-label>الوضع الفاتح</span>
+        </button>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="تغيير اللغة إلى الإنجليزية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path
+              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+          </svg>
+          <span data-lang-label>EN</span>
+        </button>
+        <a href="#" class="btn btn-primary btn-sm" data-telegram-link target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+          <span data-i18n="navCta">تواصل معانا</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="افتح القائمة" aria-expanded="false"
+          aria-controls="mobileDrawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
+      <div class="drawer-head">
+        <span class="brand-logo" data-brand-logo>
+          <img class="logo-mark" src="assets/logo/logo-web2.png" alt="MedMax" aria-hidden="true" width="32" height="32"
+            decoding="async">
+          <span class="logo-wordmark">
+            <strong>MedMax</strong>
+            <span data-i18n="brandTagline">للكتب الطبية</span>
+          </span>
+        </span>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="اقفل القائمة">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+        <li><a href="./answers.html" data-i18n="navAnswers">اجابات</a></li>
+        <li><a href="#about" data-i18n="navAbout">عن ميدماكس</a></li>
+        <li><a href="#collection" data-i18n="navCollection">مجموعتنا</a></li>
+        <li><a href="#features" data-i18n="navFeatures">المميزات</a></li>
+        <li><a href="#previews" data-i18n="navPreviews">المعاينات</a></li>
+        <li><a href="#contact" data-i18n="navContact">تواصل معانا</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="تبديل للوضع الفاتح">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span data-theme-label>الوضع الفاتح</span>
+        </button>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="تغيير اللغة إلى الإنجليزية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path
+              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+          </svg>
+          <span data-lang-label>English (EN)</span>
+        </button>
+        <a href="#" class="btn btn-primary" data-telegram-link target="_blank" rel="noopener noreferrer"
+          data-i18n="contactTelegram">تواصل على Telegram</a>
+        <a href="#" class="btn btn-secondary" data-feedback-link target="_blank" rel="noopener noreferrer"
+          data-i18n="sendFeedback">ابعت رأيك</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN (ATLAS IFRAME) ==================== -->
+  <main id="main" class="atlas-main">
+    <div class="atlas-wrap" id="atlasFrameWrap">
+      <button type="button" class="atlas-fs-btn" id="atlasFsBtn" aria-label="عرض ملء الشاشة" title="ملء الشاشة">
+        ملء الشاشة
+      </button>
+      <iframe id="atlasIframe" src="https://atlasmedmax.vercel.app/" allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade" aria-label="موقع MedMax Atlas المضمّن"></iframe>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo" data-brand-logo aria-label="MedMax الرئيسية">
+            <img class="logo-mark" src="assets/logo/logo-web2.png" alt="MedMax" aria-hidden="true" width="32"
+              height="32" decoding="async">
+            <span class="logo-wordmark">
+              <strong>MedMax</strong>
+              <span data-i18n="brandTagline">للكتب الطبيه</span>
+            </span>
+          </a>
+          <p id="footerDesc"></p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footerNavTitle">التنقل</h3>
+          <ul>
+            <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+            <li><a href="./answers.html" data-i18n="navAnswers">اجابات</a></li>
+            <li><a href="#about" data-i18n="footerAbout">عن MedMax</a></li>
+            <li><a href="#collection" data-i18n="navCollection">مجموعتنا</a></li>
+            <li><a href="#features" data-i18n="footerFeatures">المميزات التعليمية</a></li>
+            <li><a href="#previews" data-i18n="footerPreviews">معرض المعاينات</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footerChannelsTitle">القنوات الرسمية</h3>
+          <ul>
+            <li><a href="#" data-telegram-link target="_blank" rel="noopener noreferrer"
+                data-i18n="footerTelegram">تواصل على Telegram ↗</a></li>
+            <li><a href="#" data-feedback-link target="_blank" rel="noopener noreferrer" data-i18n="footerFeedback">ابعت
+                رأيك ↗</a></li>
+            <li><a href="#collection" data-i18n="footerBrowse">تصفّح كل المنتجات</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerCopyright">© MedMax. جميع الحقوق محفوظة.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Circular Button with Scroll Progress Ring -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="ارجع لأول الصفحة" title="ارجع لأول الصفحة">
+    <svg class="btt-ring" viewBox="0 0 50 50" aria-hidden="true">
+      <circle class="btt-track" cx="25" cy="25" r="22"></circle>
+      <circle class="btt-progress" id="bttProgress" cx="25" cy="25" r="22"></circle>
+    </svg>
+    <svg class="btt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5m-6 6 6-6 6 6" />
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      var wrap = document.getElementById('atlasFrameWrap');
+      var btn = document.getElementById('atlasFsBtn');
+      var body = document.body;
+
+      btn.addEventListener('click', function () {
+        if (document.fullscreenElement === wrap) {
+          try { document.exitFullscreen(); } catch (e) { }
+        } else {
+          try { wrap.requestFullscreen(); } catch (e) { }
+        }
+      });
+
+      document.addEventListener('fullscreenchange', function () {
+        var fs = document.fullscreenElement === wrap;
+        body.classList.toggle('atlas-fs', fs);
+        btn.textContent = fs ? 'تصغير الشاشة' : 'ملء الشاشة';
+        btn.setAttribute('aria-pressed', fs ? 'true' : 'false');
+      });
+
+      var loader = document.getElementById('pageLoader');
+      if (loader) {
+        loader.classList.add('loaded');
+        setTimeout(function () { loader.remove(); }, 600);
+      }
+      body.classList.remove('is-loading');
+    })();
+  </script>
+</body>
+
+</html>
